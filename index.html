@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* Center */
+.container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Typing */
+#typing {
+    font-size: 2.5em;
+    border-right: 3px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* Slideshow */
+.slideshow {
+    width: 260px;
+    height: 320px;
+    margin: 20px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.slideshow img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    position: absolute;
+    transition: 1s;
+}
+
+.slideshow img.active {
+    opacity: 1;
+}
+
+/* Button */
+.btn {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: #ff4b7d;
+    cursor: pointer;
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Cake */
+.cake {
+    font-size: 80px;
+    animation: cutCake 2s infinite alternate;
+}
+
+@keyframes cutCake {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.2); }
+}
+
+/* Fireworks */
+.firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: white;
+    border-radius: 50%;
+    animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+    from {
+        transform: scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: scale(15);
+        opacity: 0;
+    }
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1 id="typing"></h1>
+    <p>You are my happiness, my forever ❤️</p>
+
+    <!-- Slideshow -->
+    <div class="slideshow">
+        <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7" class="active">
+        <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70">
+        <img src="https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9">
+    </div>
+
+    <button class="btn" onclick="startCelebration()">Cut Cake 🎂</button>
+</div>
+
+<!-- Celebration Screen -->
+<div class="popup" id="celebration">
+    <div class="cake">🎂</div>
+    <h2>Happy Birthday My Love ❤️</h2>
+</div>
+
+<script>
+// Typing
+const text = "Happy Birthday My Love ❤️";
+let i = 0;
+function type() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(type, 80);
+    }
+}
+type();
+
+// Slideshow
+let slides = document.querySelectorAll(".slideshow img");
+let current = 0;
+
+setInterval(() => {
+    slides[current].classList.remove("active");
+    current = (current + 1) % slides.length;
+    slides[current].classList.add("active");
+}, 2500);
+
+// Hearts
+function createHeart() {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (10 + Math.random()*20) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+// Start Celebration
+function startCelebration() {
+    document.getElementById("celebration").style.display = "flex";
+
+    // Fireworks burst
+    setInterval(() => {
+        let fire = document.createElement("div");
+        fire.className = "firework";
+        fire.style.left = Math.random() * 100 + "vw";
+        fire.style.top = Math.random() * 100 + "vh";
+        document.body.appendChild(fire);
+
+        setTimeout(() => fire.remove(), 1000);
+    }, 200);
+}
+</script>
+
+</body>
+</html>
+
